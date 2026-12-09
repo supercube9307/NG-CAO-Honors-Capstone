@@ -44,7 +44,7 @@ def bp_correction(image: np.ndarray, bp_file_path = "local_data/Bad_Pixel_Calibr
 
     return(image)
 
-def bp_detection(verbose=False, bp_file_path = "local_data/Bad_Pixel_Calibration/bp_locations.csv"):
+def bp_detection(verbose=False, bp_file_path = "local_data/Bad_Pixel_Calibration/bp_locations.csv", n_sigma = 5, fwidth = 16):
 
     frame_types = ["dark", "flat"]
     file_paths = {}
@@ -57,7 +57,7 @@ def bp_detection(verbose=False, bp_file_path = "local_data/Bad_Pixel_Calibration
     dark_frame = read_fits_file(file_paths["dark"])
     flat_frame = read_fits_file(file_paths["flat"])
 
-    bp_map = fixedbp.compute_fixedbp_excam(dark=dark_frame, flat=flat_frame, dthresh=5, ffrac=0.5, fwidth=16)
+    bp_map = fixedbp.compute_fixedbp_excam(dark=dark_frame, flat=flat_frame, dthresh=n_sigma, ffrac=0.5, fwidth=fwidth)
 
     bp_locs =  get_bool_2d_locs(bp_map)
 

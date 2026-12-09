@@ -14,7 +14,7 @@ def ellipse_from_parameters(par, show_ellipse=False, n_sigma = 3) -> np.ndarray:
     sigmax = par['sigmax']
     sigmay = par['sigmay']
 
-    max_sigma = np.sqrt(int(max(n_sigma * sigmax, n_sigma * sigmay)))
+    max_sigma = int(max(n_sigma * sigmax, n_sigma * sigmay))
     square_length = 2*max_sigma+1
     center = max_sigma
 
@@ -25,7 +25,7 @@ def ellipse_from_parameters(par, show_ellipse=False, n_sigma = 3) -> np.ndarray:
     xp_theta = xp * np.cos(theta) + yp * np.sin(theta)
     yp_theta = -xp * np.sin(theta) + yp * np.cos(theta)
 
-    ellipse_theta = (xp_theta) ** 2 / (sigmax * n_sigma) + (yp_theta) ** 2 / (sigmay * n_sigma)
+    ellipse_theta = (xp_theta) ** 2 / (sigmax * n_sigma) ** 2 + (yp_theta) ** 2 / (sigmay * n_sigma) ** 2
 
     strel_theta = (ellipse_theta <= 1).astype(int)
 

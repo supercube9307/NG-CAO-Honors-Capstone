@@ -1,2 +1,4 @@
 /.venv/*
 /local_data
+/Original_Files
+/**/*pycache*
